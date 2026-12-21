@@ -35,6 +35,9 @@ export const Users: CollectionConfig = {
   },
   auth: {
     useAPIKey: true,
+    // Stay logged in for 24 hours (Payload default is 7200 s = 2 h).
+    // payload-totp reads this same value for its 2FA cookie, so both expire together.
+    tokenExpiration: 60 * 60 * 24,
     cookies: {
       // SameSite=lax + Secure (when on HTTPS) is the right combo for an
       // admin reached from its own origin. When deploying behind a reverse
